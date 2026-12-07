@@ -22,54 +22,73 @@
                 @if($isNewMember)
                     {{-- 1A. WELCOME NEW MEMBER CELEBRATION --}}
                     <div class="text-center space-y-5">
-                        <div class="w-16 h-16 rounded-3xl bg-amber-50 text-amber-700 border border-amber-200/80 flex items-center justify-center mx-auto text-3xl shadow-xs">
-                            🎉
+                        {{-- Minimalist Verified Member Seal (No Emojis / No Cartoon) --}}
+                        <div class="w-16 h-16 rounded-3xl bg-[#0e382c]/5 border border-[#0e382c]/15 text-[#0e382c] flex items-center justify-center mx-auto shadow-2xs">
+                            <svg class="w-8 h-8 text-[#0e382c]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                            </svg>
                         </div>
 
                         <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#0e382c] block mb-1">
-                                Selamat Bergabung
-                            </span>
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0e382c]/5 border border-[#0e382c]/10 text-[#0e382c] text-[10px] font-extrabold uppercase tracking-widest mb-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#0e382c]"></span>
+                                <span>Selamat Bergabung</span>
+                            </div>
                             <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">
                                 Resmi Menjadi <span class="font-editorial italic font-normal text-[#0e382c]">Member Baru!</span>
                             </h2>
                             <p class="text-xs text-stone-500 mt-2 leading-relaxed max-w-sm mx-auto">
-                                Selamat {{ $displayName ? $displayName : 'kamu' }}! Akun member Noli Space kamu sudah aktif dan langsung menerima <strong>poin perdana</strong>.
+                                Halo <strong class="text-slate-900 font-bold">{{ $displayName ? $displayName : 'Kak' }}</strong>, akun member kamu sudah aktif dan saldo poin perdana telah berhasil ditambahkan.
                             </p>
                         </div>
 
                         {{-- Points Box --}}
                         <div class="bg-[#faf8f5] p-5 rounded-2xl border border-stone-200/90 text-center">
-                            <span class="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block">Bonus Poin Perdana:</span>
-                            <div class="text-4xl font-black text-[#0e382c] tracking-tight font-heading mt-0.5">
-                                +{{ $successData['points_earned'] }} <span class="text-base font-bold text-emerald-700">Poin</span>
+                            <span class="text-[11px] font-bold text-stone-400 uppercase tracking-wider block">Bonus Poin Perdana:</span>
+                            <div class="text-4xl font-black text-[#0e382c] tracking-tight font-heading mt-1 flex items-center justify-center gap-2">
+                                <svg class="w-8 h-8 text-amber-500 shrink-0 drop-shadow-xs" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.15" />
+                                    <circle cx="12" cy="12" r="6.8" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 1.5" opacity="0.6" />
+                                    <path d="M12 7.2L13.3 10.5L16.5 11.7L13.3 12.9L12 16.2L10.7 12.9L7.5 11.7L10.7 10.5L12 7.2Z" fill="currentColor" />
+                                </svg>
+                                <span>+{{ $successData['points_earned'] }}</span>
+                                <span class="text-base font-bold text-emerald-700">Poin</span>
                             </div>
-                            <div class="mt-3 pt-3 border-t border-dashed border-stone-200 flex justify-between items-center text-xs">
-                                <span class="text-stone-500">Total Saldo Kamu:</span>
-                                <span class="font-black text-slate-900">
-                                    ⭐ {{ $successData['balance_now'] }} Poin
-                                    <span class="text-emerald-700 font-bold ml-1">(Rp {{ number_format(\App\Services\LoyaltyService::calculatePointValue($successData['balance_now'], $setting), 0, ',', '.') }})</span>
+                            <div class="mt-3.5 pt-3 border-t border-dashed border-stone-200 flex justify-between items-center text-xs">
+                                <span class="text-stone-500 font-medium">Total Saldo Kamu:</span>
+                                <span class="font-black text-slate-900 flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.15" />
+                                        <circle cx="12" cy="12" r="6.8" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 1.5" opacity="0.6" />
+                                        <path d="M12 7.2L13.3 10.5L16.5 11.7L13.3 12.9L12 16.2L10.7 12.9L7.5 11.7L10.7 10.5L12 7.2Z" fill="currentColor" />
+                                    </svg>
+                                    <span>{{ number_format($successData['balance_now']) }} Poin</span>
+                                    <span class="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60 text-[11px]">(Rp {{ number_format(\App\Services\LoyaltyService::calculatePointValue($successData['balance_now'], $setting), 0, ',', '.') }})</span>
                                 </span>
                             </div>
                         </div>
 
                         {{-- Welcome Tip Box --}}
-                        <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/60 text-left text-xs text-emerald-950 flex items-start gap-2.5">
-                            <i class="fas fa-sparkles text-amber-600 text-sm mt-0.5 shrink-0"></i>
+                        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 text-left text-xs text-stone-600 flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-[#0e382c]/10 text-[#0e382c] flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fas fa-info text-[10px]"></i>
+                            </div>
                             <span class="leading-relaxed">
-                                Cukup sebutkan nomor WhatsApp <strong>{{ $successData['customer']->phone }}</strong> ke kasir saat pesan berikutnya untuk langsung dapat potongan belanja!
+                                Cukup sebutkan nomor WhatsApp <strong class="text-slate-900 font-bold">{{ $successData['customer']->phone }}</strong> ke kasir saat pemesanan berikutnya untuk langsung menukarkan poin dengan diskon belanja.
                             </span>
                         </div>
 
-                        <div class="pt-2 flex flex-col gap-2">
+                        <div class="pt-1 flex flex-col gap-2">
                             <a href="{{ route('customer.member') }}?phone={{ $successData['customer']->phone }}" 
-                               class="w-full py-3.5 px-4 rounded-2xl bg-[#0e382c] hover:bg-[#134e3f] active:scale-[0.98] text-white font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-md shadow-[#0e382c]/20">
-                                <i class="fas fa-id-card text-emerald-300"></i>
+                               class="w-full h-12 px-6 rounded-2xl bg-[#0e382c] hover:bg-[#134e3f] active:scale-[0.99] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-md shadow-[#0e382c]/15 group">
+                                <i class="fas fa-id-card text-emerald-300 text-sm"></i>
                                 <span>Buka Kartu Member Saya</span>
+                                <i class="fas fa-arrow-right text-[11px] opacity-70 group-hover:translate-x-0.5 transition-transform"></i>
                             </a>
                             <a href="{{ route('customer.landing') }}" 
-                               class="py-2.5 text-xs font-bold text-stone-500 hover:text-slate-800 transition">
-                                Kembali ke Beranda
+                               class="inline-flex items-center justify-center gap-1.5 py-2 text-xs font-semibold text-stone-400 hover:text-stone-700 transition">
+                                <i class="fas fa-arrow-left text-[10px]"></i>
+                                <span>Kembali ke Beranda</span>
                             </a>
                         </div>
                     </div>
@@ -77,44 +96,62 @@
                 @else
                     {{-- 1B. EXISTING MEMBER POINT TOP-UP CELEBRATION --}}
                     <div class="text-center space-y-5">
-                        <div class="w-16 h-16 rounded-3xl bg-emerald-50 text-[#0e382c] border border-emerald-200/80 flex items-center justify-center mx-auto text-2xl shadow-xs">
-                            <i class="fas fa-circle-check text-3xl text-emerald-600"></i>
+                        <div class="w-16 h-16 rounded-3xl bg-[#0e382c]/5 border border-[#0e382c]/15 text-[#0e382c] flex items-center justify-center mx-auto shadow-2xs">
+                            <svg class="w-8 h-8 text-[#0e382c]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                            </svg>
                         </div>
 
                         <div>
-                            <span class="text-[10px] font-bold uppercase tracking-widest text-[#0e382c] block mb-1">Klaim Berhasil</span>
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0e382c]/5 border border-[#0e382c]/10 text-[#0e382c] text-[10px] font-extrabold uppercase tracking-widest mb-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#0e382c]"></span>
+                                <span>Klaim Berhasil</span>
+                            </div>
                             <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">
                                 Poin Resmi <span class="font-editorial italic font-normal text-[#0e382c]">Ditambahkan!</span>
                             </h2>
                             <p class="text-xs text-stone-500 mt-1.5">
-                                Halo kembali, <strong class="text-slate-900">{{ $displayName ? $displayName : 'Sobat Noli' }}</strong>! Poin belanja dari struk ini telah ditambahkan ke akun member kamu.
+                                Halo kembali, <strong class="text-slate-900">{{ $displayName ? $displayName : 'Kak' }}</strong>! Poin belanja dari struk ini telah ditambahkan ke akun member kamu.
                             </p>
                         </div>
 
                         {{-- Points Box --}}
-                        <div class="bg-[#faf8f5] p-5 rounded-2xl border border-stone-200/90">
-                            <span class="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block">Poin Baru:</span>
-                            <div class="text-4xl font-black text-[#0e382c] tracking-tight font-heading mt-0.5">
-                                +{{ $successData['points_earned'] }} <span class="text-base font-bold text-emerald-700">Poin</span>
+                        <div class="bg-[#faf8f5] p-5 rounded-2xl border border-stone-200/90 text-center">
+                            <span class="text-[11px] font-bold text-stone-400 uppercase tracking-wider block">Poin Baru:</span>
+                            <div class="text-4xl font-black text-[#0e382c] tracking-tight font-heading mt-1 flex items-center justify-center gap-2">
+                                <svg class="w-8 h-8 text-amber-500 shrink-0 drop-shadow-xs" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.15" />
+                                    <circle cx="12" cy="12" r="6.8" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 1.5" opacity="0.6" />
+                                    <path d="M12 7.2L13.3 10.5L16.5 11.7L13.3 12.9L12 16.2L10.7 12.9L7.5 11.7L10.7 10.5L12 7.2Z" fill="currentColor" />
+                                </svg>
+                                <span>+{{ $successData['points_earned'] }}</span>
+                                <span class="text-base font-bold text-emerald-700">Poin</span>
                             </div>
-                            <div class="mt-3 pt-3 border-t border-dashed border-stone-200 flex justify-between items-center text-xs">
-                                <span class="text-stone-500">Total Saldo:</span>
-                                <span class="font-black text-slate-900">
-                                    ⭐ {{ $successData['balance_now'] }} Poin
-                                    <span class="text-emerald-700 font-bold ml-1">(Rp {{ number_format(\App\Services\LoyaltyService::calculatePointValue($successData['balance_now'], $setting), 0, ',', '.') }})</span>
+                            <div class="mt-3.5 pt-3 border-t border-dashed border-stone-200 flex justify-between items-center text-xs">
+                                <span class="text-stone-500 font-medium">Total Saldo:</span>
+                                <span class="font-black text-slate-900 flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.15" />
+                                        <circle cx="12" cy="12" r="6.8" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 1.5" opacity="0.6" />
+                                        <path d="M12 7.2L13.3 10.5L16.5 11.7L13.3 12.9L12 16.2L10.7 12.9L7.5 11.7L10.7 10.5L12 7.2Z" fill="currentColor" />
+                                    </svg>
+                                    <span>{{ number_format($successData['balance_now']) }} Poin</span>
+                                    <span class="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60 text-[11px]">(Rp {{ number_format(\App\Services\LoyaltyService::calculatePointValue($successData['balance_now'], $setting), 0, ',', '.') }})</span>
                                 </span>
                             </div>
                         </div>
 
-                        <div class="pt-2 flex flex-col gap-2">
+                        <div class="pt-1 flex flex-col gap-2">
                             <a href="{{ route('customer.member') }}?phone={{ $successData['customer']->phone }}" 
-                               class="w-full py-3.5 px-4 rounded-2xl bg-[#0e382c] hover:bg-[#134e3f] active:scale-[0.98] text-white font-black text-xs transition flex items-center justify-center gap-2 shadow-md shadow-[#0e382c]/20">
-                                <i class="fas fa-id-card text-emerald-300"></i>
+                               class="w-full h-12 px-6 rounded-2xl bg-[#0e382c] hover:bg-[#134e3f] active:scale-[0.99] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-md shadow-[#0e382c]/15 group">
+                                <i class="fas fa-id-card text-emerald-300 text-sm"></i>
                                 <span>Buka Kartu Member Saya</span>
+                                <i class="fas fa-arrow-right text-[11px] opacity-70 group-hover:translate-x-0.5 transition-transform"></i>
                             </a>
                             <a href="{{ route('customer.landing') }}" 
-                               class="py-2.5 text-xs font-bold text-stone-500 hover:text-slate-800 transition">
-                                Kembali ke Beranda
+                               class="inline-flex items-center justify-center gap-1.5 py-2 text-xs font-semibold text-stone-400 hover:text-stone-700 transition">
+                                <i class="fas fa-arrow-left text-[10px]"></i>
+                                <span>Kembali ke Beranda</span>
                             </a>
                         </div>
                     </div>
@@ -218,11 +255,20 @@
                     </div>
                     <div class="flex justify-between items-center pt-2 text-xs">
                         <span class="font-semibold text-emerald-800 flex items-center gap-1.5">
-                            <i class="fas fa-gift text-emerald-600"></i>
+                            <svg class="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.15" />
+                                <circle cx="12" cy="12" r="6.8" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 1.5" opacity="0.6" />
+                                <path d="M12 7.2L13.3 10.5L16.5 11.7L13.3 12.9L12 16.2L10.7 12.9L7.5 11.7L10.7 10.5L12 7.2Z" fill="currentColor" />
+                            </svg>
                             <span>Poin Diperoleh:</span>
                         </span>
-                        <span class="text-base font-black text-emerald-700 font-heading">
-                            +{{ $pointsToClaim }} Poin
+                        <span class="text-base font-black text-emerald-700 font-heading flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.15" />
+                                <circle cx="12" cy="12" r="6.8" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 1.5" opacity="0.6" />
+                                <path d="M12 7.2L13.3 10.5L16.5 11.7L13.3 12.9L12 16.2L10.7 12.9L7.5 11.7L10.7 10.5L12 7.2Z" fill="currentColor" />
+                            </svg>
+                            <span>+{{ $pointsToClaim }} Poin</span>
                         </span>
                     </div>
                 </div>
@@ -238,7 +284,7 @@
                             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-emerald-600">
                                 <i class="fab fa-whatsapp text-lg"></i>
                             </div>
-                            <input type="tel" wire:model="phone" placeholder="Contoh: 081234567890" autofocus
+                            <input type="tel" wire:model="phone" placeholder="0812 3456 7890" inputmode="numeric" autocomplete="tel"
                                    class="w-full pl-11 pr-4 py-3 text-base sm:text-sm font-semibold rounded-2xl border border-stone-200/90 bg-white text-slate-900 placeholder:text-stone-400 focus:outline-none focus:border-[#0e382c] focus:ring-4 focus:ring-[#0e382c]/10 transition-all shadow-2xs">
                         </div>
                         @error('phone') 
@@ -249,14 +295,19 @@
                     <div>
                         <label class="block text-xs font-bold text-slate-800 mb-1.5 flex items-center justify-between">
                             <span>Nama Panggilan</span>
-                            <span class="text-stone-400 text-[10px] font-normal">Opsional</span>
+                            <span class="text-emerald-700 text-[10px] font-semibold">Wajib Diisi</span>
                         </label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
                                 <i class="fas fa-user text-sm"></i>
                             </div>
-                            <input type="text" wire:model="name" placeholder="Nama Panggilan Kamu"
-                                   class="w-full pl-10 pr-4 py-3 text-base sm:text-sm font-semibold rounded-2xl border border-stone-200/90 bg-white text-slate-900 placeholder:text-stone-400 focus:outline-none focus:border-[#0e382c] focus:ring-4 focus:ring-[#0e382c]/10 transition-all shadow-2xs">
+                            <input type="text" 
+                                   wire:model="name" 
+                                   wire:loading.attr="disabled"
+                                   wire:target="submitClaim"
+                                   placeholder="Nama panggilan kamu"
+                                   autocomplete="name"
+                                   class="w-full pl-10 pr-4 py-3 text-base sm:text-sm font-semibold rounded-2xl border border-stone-200/90 bg-white text-slate-900 placeholder:text-stone-400 focus:outline-none focus:border-[#0e382c] focus:ring-4 focus:ring-[#0e382c]/10 transition-all shadow-2xs disabled:opacity-70 disabled:cursor-not-allowed">
                         </div>
                         @error('name') 
                             <span class="text-rose-500 text-[11px] font-medium block mt-1.5">{{ $message }}</span> 
@@ -269,11 +320,23 @@
                     </div>
 
                     <button type="submit" 
-                            class="w-full py-3.5 px-6 bg-[#0e382c] hover:bg-[#134e3f] active:scale-[0.98] text-white rounded-2xl font-black text-xs sm:text-sm shadow-md shadow-[#0e382c]/20 transition flex items-center justify-center gap-2 cursor-pointer mt-2">
-                        <span wire:loading.remove>Klaim +{{ $pointsToClaim }} Poin Sekarang</span>
-                        <span wire:loading class="flex items-center gap-2">
-                            <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
-                            <span>Memproses...</span>
+                            wire:loading.attr="disabled"
+                            wire:target="submitClaim"
+                            class="w-full h-12 px-6 bg-[#0e382c] hover:bg-[#134e3f] active:scale-[0.99] disabled:opacity-90 disabled:cursor-wait text-white rounded-2xl font-bold text-xs sm:text-sm shadow-md shadow-[#0e382c]/15 transition-all flex items-center justify-center relative overflow-hidden cursor-pointer mt-2 group">
+                        
+                        <div wire:loading wire:target="submitClaim" class="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent animate-pulse"></div>
+
+                        <span wire:loading.remove wire:target="submitClaim" class="flex items-center justify-center gap-2">
+                            <span>Klaim +{{ $pointsToClaim }} Poin Sekarang</span>
+                            <i class="fas fa-arrow-right text-[11px] opacity-70 group-hover:translate-x-0.5 transition-transform"></i>
+                        </span>
+
+                        <span wire:loading.flex wire:target="submitClaim" class="items-center justify-center gap-2.5">
+                            <svg class="animate-spin h-4 w-4 text-emerald-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                            </svg>
+                            <span class="font-medium">Memproses Klaim Poin...</span>
                         </span>
                     </button>
                 </form>
@@ -311,7 +374,7 @@
 
     {{-- Clean Subtle Footer (shrink-0 at bottom) --}}
     <footer class="w-full text-center text-xs text-stone-400 font-medium pt-6 pb-2 relative z-10 shrink-0">
-        &copy; {{ date('Y') }} {{ $setting->shop_name ?? 'Noli Coffe & Space' }}. Crafted with care.
+        &copy; {{ date('Y') }} {{ $setting->shop_name ?? 'Noli Coffee & Space' }}. Crafted with care.
     </footer>
 
 </div>

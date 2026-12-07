@@ -86,7 +86,7 @@ class LoyaltyService
             ]
         );
 
-        if (!empty($name) && ($customer->name === 'Pelanggan' || empty($customer->name))) {
+        if (!empty($name) && $customer->name !== trim($name)) {
             $customer->update(['name' => trim($name)]);
         }
 

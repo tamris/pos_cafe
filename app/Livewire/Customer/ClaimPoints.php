@@ -95,10 +95,12 @@ class ClaimPoints extends Component
     {
         $this->validate([
             'phone' => 'required|min:8|max:20',
-            'name' => 'nullable|min:2|max:50',
+            'name' => 'required|min:2|max:50',
         ], [
             'phone.required' => 'Nomor WhatsApp wajib diisi.',
             'phone.min' => 'Nomor WhatsApp minimal 8 digit.',
+            'name.required' => 'Nama panggilan wajib diisi agar kasir bisa menyapa kamu.',
+            'name.min' => 'Nama panggilan minimal 2 karakter.',
         ]);
 
         $res = LoyaltyService::claimReceipt($this->token, $this->phone, $this->name);
